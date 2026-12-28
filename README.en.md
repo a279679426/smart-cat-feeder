@@ -1,13 +1,35 @@
-# smart-cat-feeder
+# Edge Vision Cat Feeder
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**Edge vision and IoT pet feeding prototype.**
+A K230 classifies cats locally and sends the label to an ESP32. The controller reads weight, temperature and humidity so you can trace a detection through to sensor feedback.
 
-Read the hardware and model notes, then validate recognition and measurements on a non-actuating bench setup.
+```mermaid
+flowchart LR
+  A["K230 detection"] --> B["MQTT label"] --> C["ESP32"] --> D["Weight reading"]
+```
 
-## Getting started
+## Quick start
 
-Follow the documented device dependencies and wiring references. Use a safe bench setup with the default motor-disabled setting.
+Use Python 3 to check both entry points for syntax. Running them requires both boards, compatible firmware and a matching kmodel file.
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+```sh
+python3 -m py_compile k230/main.py esp32/main.py
+```
+
+On each board copy `device_config.example.py` to `device_config.py`. Match LABELS to the model class order, then check messages on `esp32/commands` and weight readings on an isolated test network.
+
+| Module | Wiring |
+| --- | --- |
+| HX711 | DOUT 36 · SCK 26 |
+| DHT11 | GPIO 2 |
+| Motor driver | GPIO 32 / 33 |
+| MQTT | `esp32/commands` |
+
+## Usage notes
+
+Keep the actuator disconnected and `MOTOR_ENABLED = False` while testing. Plaintext MQTT, calibration and fault handling require separate evaluation. Do not rely on this prototype for unattended care.
+
+## Files and resources
+
+[k230/main.py](k230/main.py) · [esp32/main.py](esp32/main.py) · [training](training)
