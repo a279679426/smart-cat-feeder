@@ -1,6 +1,8 @@
 # Edge Vision Cat Feeder
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/smart-cat-feeder.html)
+
+## How can I pass a K230 cat classification to an ESP32 and log sensor readings?
 
 A K230 classifies cats locally and sends the label to an ESP32. The controller reads weight, temperature and humidity so you can trace a detection through to sensor feedback.
 
@@ -27,6 +29,8 @@ On each board copy `device_config.example.py` to `device_config.py`. Match LABEL
 | MQTT | `esp32/commands` |
 
 ## Usage notes
+
+Checked both entry points for syntax without connecting the boards.
 
 Keep the actuator disconnected and `MOTOR_ENABLED = False` while testing. Plaintext MQTT, calibration and fault handling require separate evaluation. Do not rely on this prototype for unattended care.
 

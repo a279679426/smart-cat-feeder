@@ -1,6 +1,8 @@
 # 边缘视觉猫咪喂食器
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [项目详情](https://a279679426.github.io/smart-cat-feeder.html)
+
+## K230 识别猫咪后，ESP32 怎么接收结果并记录传感器数据？
 
 K230 在设备端识别猫咪，将类别发给 ESP32。控制端读取重量和温湿度，记录从识别到传感器反馈的完整过程。
 
@@ -27,6 +29,8 @@ python3 -m py_compile k230/main.py esp32/main.py
 | MQTT | `esp32/commands` |
 
 ## 使用说明
+
+两端源码均通过语法检查，未连接开发板。
 
 调试时断开执行器，保持 `MOTOR_ENABLED = False`。明文 MQTT、称重校准与故障保护仍需独立验证，原型不适合无人值守。
 
